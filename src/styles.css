@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f4f6f7;
+  color: #2c2f33;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-header {
+  height: 58px;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 250px;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #c7ced6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 29px;
+  letter-spacing: -1.4px;
+}
+
+.brand-mark {
+  color: #c6002b;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.brand-text {
+  color: #2c2f33;
+}
+
+.search-controls {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 180px 180px 42px;
+  align-items: center;
+  gap: 16px;
+}
+
+.searchbox-form {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #7d838c;
+  border-radius: 22px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.searchbox-input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0 14px;
+  font-size: 17px;
+  background: transparent;
+}
+
+.searchbox-submit,
+.searchbox-reset,
+.searchbox-loading {
+  width: 42px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: #30363d;
+  cursor: pointer;
+}
+
+.searchbox-reset {
+  display: none;
+}
+
+.type-select {
+  height: 38px;
+  border: 1px solid #c8d0d8;
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 0 16px;
+  color: #4a4f55;
+  font-size: 16px;
+}
+
+.clear-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #c8d0d8;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #56606a;
+  font-size: 28px;
+  line-height: 28px;
+  cursor: pointer;
+}
+
+.app-main {
+  width: 590px;
+  margin: 24px auto 64px;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  column-gap: 30px;
+  align-items: start;
+}
+
+.section h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  color: #1f2328;
+}
+
+.top-result-section {
+  padding-bottom: 28px;
+  border-bottom: 1px solid #d8dde2;
+}
+
+.results-section {
+  padding-top: 26px;
+}
+
+.top-result-container,
+.results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.results-item {
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.results-item + .results-item {
+  margin-top: 34px;
+}
+
+.hit-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hit-card-top {
+  min-height: 102px;
+  padding: 12px 30px;
+  background: #e3e7eb;
+}
+
+.hit-image {
+  width: 67px;
+  height: 67px;
+  flex: 0 0 67px;
+  object-fit: cover;
+  background: #ffffff;
+  border: 1px solid #d4dbe2;
+}
+
+.hit-image-placeholder {
+  display: grid;
+  place-items: center;
+  color: #c6002b;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.hit-copy {
+  min-width: 0;
+}
+
+.hit-title {
+  max-width: 330px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 18px;
+  line-height: 1.25;
+  color: #30343a;
+}
+
+.hit-subtitle {
+  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.25;
+  color: #68707a;
+}
+
+.empty-state {
+  color: #68707a;
+  font-size: 15px;
+}
+
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 42px;
+}
+
+.page-button {
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid #c8d0d8;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.page-button.active {
+  background: #30343a;
+  border-color: #30343a;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .app-header {
+    height: auto;
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .search-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .clear-button {
+    display: none;
+  }
+
+  .app-main {
+    width: min(100% - 32px, 590px);
+  }
+
+  .section {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+}
